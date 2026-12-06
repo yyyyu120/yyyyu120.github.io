@@ -301,10 +301,6 @@ heading {
   background: rgba(251, 165, 36, 0.06);
   transform: translateX(3px);
 }
-/* Collapse: hide items after 5th */
-.news-list:not(.expanded) .news-item:nth-child(n+6) {
-  display: none;
-}
 .news-dot {
   flex-shrink: 0;
   width: 9px;
