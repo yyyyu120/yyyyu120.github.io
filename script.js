@@ -29,3 +29,29 @@ window.addEventListener('scroll', () => {
 
 window.addEventListener('resize', updateActiveSection);
 updateActiveSection();
+
+
+const newsScroll = document.querySelector('.news-scroll');
+const newsList = newsScroll?.querySelector('.news-list');
+const newsScrollHint = document.getElementById('news-scroll-hint');
+
+if (newsScroll && newsList) {
+  function sizeNewsScroll() {
+    const entries = newsList.querySelectorAll('.news-item');
+    const hasEarlierNews = entries.length > 6;
+    if (newsScrollHint) newsScrollHint.hidden = !hasEarlierNews;
+    if (!hasEarlierNews) {
+      newsScroll.style.removeProperty('--news-visible-height');
+      return;
+    }
+    const sixthEntry = entries[5];
+    const height = sixthEntry.getBoundingClientRect().bottom
+      - newsList.getBoundingClientRect().top
+      + parseFloat(getComputedStyle(sixthEntry).marginBottom);
+    newsScroll.style.setProperty('--news-visible-height', `${Math.ceil(height)}px`);
+  }
+
+  sizeNewsScroll();
+  new ResizeObserver(sizeNewsScroll).observe(newsList);
+  document.fonts.ready.then(sizeNewsScroll);
+}

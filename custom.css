@@ -33,6 +33,13 @@ a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .content-section { padding:48px 0 12px; }
 .content-section h2 { display:flex; align-items:center; gap:16px; width:100%; font-size:25px; line-height:1.25; font-weight:700; margin:0 0 25px; text-decoration:none; letter-spacing:-.02em; }
 .content-section h2::after { content:""; flex:1; height:1px; background:var(--line); }
+/* Size the scroll area to six complete entries, including wrapped text. */
+.news-scroll { max-height:var(--news-visible-height,none); overflow-y:auto; scrollbar-gutter:stable; padding-right:10px; }
+.news-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.news-scroll::-webkit-scrollbar { width:7px; }
+.news-scroll::-webkit-scrollbar-track { background:var(--accent-soft); border-radius:6px; }
+.news-scroll::-webkit-scrollbar-thumb { background:#b8aa87; border-radius:6px; }
+.news-scroll-hint { margin:10px 0 0; color:var(--muted); font-size:12px; text-align:right; }
 .news-list { padding-left:2px; margin:0 0 10px; }
 .news-item { padding:9px 0; }
 .news-text { line-height:1.6; }
