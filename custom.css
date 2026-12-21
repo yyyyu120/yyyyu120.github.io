@@ -65,8 +65,6 @@ a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .publication .publication-summary { color:#41474f; }
 .publication-links { margin-top:10px; }
 .site-footer { width:min(640px,calc(100% - 40px)); margin:-12px auto 44px; text-align:center; }
-.visitor-map { padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:0 8px 28px rgba(42,45,40,.045); }
-.visitor-map img { display:block; width:100%; height:auto; margin:0 auto; border-radius:8px; }
 .footer-meta { padding:24px 12px 0; color:var(--muted); }
 .footer-meta p { margin:0 0 8px; font-size:13px; line-height:1.55; }
 .footer-meta p:first-child { color:#505650; font-size:14px; }
